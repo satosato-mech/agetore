@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Search Console / Bing の所有確認タグはここに入れる。入れたら消さない -->
+<title>あげトレ — 前回の自分に勝つ筋トレ記録アプリ</title>
+<meta name="description" content="あげトレは、筋トレのボリューム（重さ×回数）を記録し、前回の同じ種目と自動で比べるiPhoneアプリです。種目の画面に前回の合計ボリュームを「相手のHP」として表示し、「K.O.まで あと◯回」で前回を超えるのに必要な回数がわかるので、筋肥大の基本「漸進性過負荷」を計算なしで実践できます。記録もグラフも無料。">
+<meta property="og:title" content="あげトレ — 前回の自分に勝つ筋トレ記録アプリ">
+<meta property="og:description" content="前回を超えたい。でも、あと何回？ 筋トレ中、前回の自分のボリュームがずっと見える。「K.O.まで あと◯回」で今日やる量がわかる。記録もグラフも無料。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://satosato-mech.github.io/agetore/img/og.jpg">
+<meta property="og:url" content="https://satosato-mech.github.io/agetore/">
+<link rel="canonical" href="https://satosato-mech.github.io/agetore/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "あげトレ",
+  "operatingSystem": "iOS",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "ja",
+  "url": "https://apps.apple.com/jp/app/id6836368724",
+  "description": "筋トレのボリューム（重さ×回数）を記録し、前回の同じ種目の合計ボリュームと自動で比べるiPhoneアプリ。種目の画面に前回の合計ボリュームを相手のHPとして表示し、「K.O.まで あと◯回」で前回を超えるのに必要な回数を示すので、筋肥大の基本とされる漸進性過負荷を計算なしで実践できる。記録・グラフ・推移・カレンダーは無料で、有料版はキャラクターや見た目の追加のみ。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+}
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f1f3ff;
+    --card: #ffffff;
+    --ink: #161a33;
+    --ink-soft: #5b6180;
+    --blue: #3d5afe;
+    --blue-deep: #2a3fd1;
+    --red: #ff4466;
+    --yellow: #ffd23f;
+    --navy: #161a33;
+    --line: #dde1f5;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    font-weight: 500;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--blue-deep); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 72px 0; }
+  h1, h2, .display { font-family: "Dela Gothic One", "M PLUS Rounded 1c", sans-serif; font-weight: 400; line-height: 1.35; letter-spacing: 0.01em; }
+  h2 { font-size: clamp(26px, 5vw, 38px); margin: 0 0 20px; }
+  h3 { font-size: 19px; margin: 0 0 6px; font-weight: 800; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 17px; color: var(--ink-soft); }
+  .tag { display: inline-block; background: var(--yellow); color: var(--navy); font-weight: 800; font-size: 14px; padding: 4px 14px; border-radius: 999px; margin-bottom: 16px; }
+
+  /* hero */
+  .hero { background: var(--blue); color: #fff; padding: 28px 0 0; overflow: hidden; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: end; margin-top: 40px; }
+  .hero h1 { font-size: clamp(38px, 7vw, 64px); margin: 0 0 18px; }
+  .hero .lead { color: #dfe4ff; font-size: 18px; }
+  .hero-shot { justify-self: center; width: min(320px, 80%); border-radius: 28px 28px 0 0; border: 8px solid var(--navy); border-bottom: 0; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--navy); color: #fff; text-decoration: none; font-weight: 800; font-size: 17px; padding: 14px 26px; border-radius: 14px; margin: 10px 0 48px; }
+  .cta:hover { background: #000; }
+  .cta svg { width: 22px; height: 22px; fill: #fff; }
+  .note-small { font-size: 13px; color: var(--ink-soft); }
+  .hero .note-small { color: #c9d1ff; margin-top: -36px; margin-bottom: 48px; }
+
+  /* before / after */
+  .dark { background: var(--navy); color: #fff; }
+  .dark .lead { color: #b9bfdc; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+  .ba figure { margin: 0; }
+  .ba img { border-radius: 18px; }
+  .ba figcaption { margin-top: 10px; font-size: 15px; color: #b9bfdc; }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+  .step { background: var(--card); border-radius: 18px; padding: 22px; border: 1px solid var(--line); }
+  .step .num { font-family: "Dela Gothic One", sans-serif; color: var(--red); font-size: 30px; line-height: 1; margin-bottom: 10px; }
+
+  /* feature rows */
+  .row { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center; margin-top: 40px; }
+  .row.rev { grid-template-columns: 1.2fr 0.8fr; }
+  .row.rev .shot { order: 2; }
+  .shot img { width: min(300px, 100%); margin: 0 auto; border-radius: 22px; border: 6px solid var(--navy); }
+  .band { background: #e4e8ff; }
+  .science { background: var(--card); border-left: 6px solid var(--yellow); border-radius: 12px; padding: 20px 22px; margin-top: 20px; }
+  .free { background: var(--yellow); }
+
+  /* grid of small features */
+  .mini { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
+  .mini div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+
+  .chara { display: flex; gap: 24px; align-items: center; }
+  .chara img { width: 160px; flex-shrink: 0; }
+
+  .reading a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-top: 12px; text-decoration: none; color: var(--ink); font-weight: 700; }
+  .reading a:hover { border-color: var(--blue); }
+
+  .final { background: var(--red); color: #fff; text-align: center; }
+  .final img { width: 150px; margin: 0 auto 10px; }
+
+  footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-soft); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+
+  @media (max-width: 720px) {
+    section { padding: 56px 0; }
+    .hero-grid, .row, .row.rev, .ba, .steps, .mini { grid-template-columns: 1fr; }
+    .row.rev .shot { order: 0; }
+    .hero-shot { width: 78%; }
+    .chara { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="img/icon.png" alt="" width="40" height="40">あげトレ</div>
+    <div class="hero-grid">
+      <div>
+        <span class="tag">筋肥大の基本「漸進性過負荷」</span>
+        <h1>倒す敵は、<br>前回の自分。</h1>
+        <p class="lead">筋トレ中、前回の自分のボリュームがずっと見える。<br>「K.O.まで あと◯回」で、今日やる量がひと目でわかる筋トレ記録アプリ。</p>
+        <a class="cta" href="https://apps.apple.com/jp/app/id6836368724">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>
+          App Store で無料ダウンロード
+        </a>
+        <p class="note-small">iPhone 用・アカウント登録なし・記録もグラフも無料</p>
+      </div>
+      <img class="hero-shot" src="img/battle.webp" alt="デッドリフトの記録画面。上に「前回のあなた 残りHP 720kg / 3,360kg この一撃で K.O.!」と表示されている" width="600" height="1298">
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2>前回を超えたい。<br>でも、あと何回？</h2>
+    <p class="lead">よくある記録アプリだと、前回の記録は別の画面。筋トレの最中に「今日はあと何回やれば前回を超えるか」を、頭の中で足し算することになります。</p>
+    <div class="ba">
+      <figure>
+        <img src="img/before.webp" alt="よくある記録アプリ：前回の合計は1,740kg。今日のセットを足しても、あと何回やればいいかわからない" width="720" height="1180">
+        <figcaption>よくある記録アプリ：グラフで前回を確認して、筋トレ中は自分で計算</figcaption>
+      </figure>
+      <figure>
+        <img src="img/after.webp" alt="あげトレ：前回のボリュームが画面の上にずっと表示され、K.O.まであと何回かがわかる" width="720" height="1180">
+        <figcaption>あげトレ：前回のボリュームが、種目の画面にずっと見える</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>前回の自分とバトルするだけ</h2>
+    <p class="lead">前回の同じ種目の合計ボリューム（重さ×回数）が、相手の HP になります。</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>種目を選ぶ</h3><p>前回のあなたが登場。残り HP と「K.O.まで あと◯回」が画面の上に出ます。</p></div>
+      <div class="step"><div class="num">2</div><h3>セットを記録</h3><p>重さと回数を入れて記録。そのセットの攻撃力ぶん、前回の HP が減ります。休憩タイマーも自動でスタート。</p></div>
+      <div class="step"><div class="num">3</div><h3>超えたら K.O.</h3><p>前回を上回れば K.O.、並べば防衛成功。連勝と最高連勝も数えます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="row">
+      <div class="shot"><img src="img/trend.webp" alt="ベンチプレスの推移グラフ。直近8回のボリュームが棒グラフで並ぶ" width="600" height="1298"></div>
+      <div>
+        <span class="tag">なぜボリュームなのか</span>
+        <h2>勝とうとするだけで、<br>量が少しずつ伸びていく</h2>
+        <p>筋肉を大きくする王道は、トレーニングのボリューム（重さ×回数×セット）を少しずつ増やしていくこと。「漸進性過負荷（プログレッシブ・オーバーロード）」と呼ばれる考え方です。</p>
+        <p>でも、毎回「前回の合計はいくつで、今日はあと何回」と計算するのは面倒。だから続きません。</p>
+        <p>あげトレは、その計算をバトルに置きかえました。前回の自分に勝とうとするだけで、自然とボリュームが前回を上回っていきます。</p>
+        <div class="science">
+          <p class="note-small" style="margin:0">トレーニング量が多いほど筋肥大が大きい傾向があることは、複数の研究をまとめた分析でも報告されています（Schoenfeld ら, 2017）。効果には個人差があります。体調に合わせて、無理のない範囲で行ってください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="free">
+  <div class="wrap">
+    <div class="row rev">
+      <div class="shot"><img src="img/home.webp" alt="ホーム画面。今週の総ボリューム 2,479kg、カバ約1.2頭分と表示されている" width="600" height="1298"></div>
+      <div>
+        <h2>グラフも分析も、<br>ぜんぶ無料。</h2>
+        <p>伸びの確認に、課金はいりません。</p>
+        <ul>
+          <li>種目ごとの推移（直近8回・3か月・1年・全期間）と最高記録</li>
+          <li>ホームに今週の総ボリューム。「カバ約1.2頭分」のような重さのたとえ付き</li>
+          <li>連勝・最高連勝、カレンダー、テンプレート</li>
+        </ul>
+        <p class="note-small" style="color:var(--ink)">※有料版「あげトレ PRO」はキャラクターや見た目の追加です。記録やグラフの機能は無料版と同じです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>ほかにも</h2>
+    <div class="mini">
+      <div><h3>今日のメニュー</h3><p>曜日ごとの予定やテンプレートから、やる種目を決めてすぐスタート。</p></div>
+      <div><h3>休憩タイマーとウィジェット</h3><p>ロック画面とダイナミックアイランドに休憩の残り時間。ホーム画面には今日のメニュー・1週間の予定・連勝。</p></div>
+      <div><h3>重量・自重・秒数・サーキット</h3><p>ジムでも家でも。プランクのような秒数の種目も記録できます。</p></div>
+      <div><h3>アカウント不要</h3><p>登録なしで使えます。記録は iPhone の中だけに保存。バックアップの書き出しにも対応。</p></div>
+    </div>
+    <div class="row" style="margin-top:56px">
+      <div class="shot"><img src="img/menu.webp" alt="今日のメニュー画面。デッドリフト・ラットプルダウン・懸垂が並ぶ" width="600" height="1298"></div>
+      <div class="chara">
+        <img src="img/corgi-win.webp" alt="勝って喜ぶ相棒キャラのコギ丸" width="160" height="160">
+        <div>
+          <h3>相棒キャラと一緒に</h3>
+          <p>コギ丸・ガオフト・シェイ坊が、セットのたびに応援します。勝てば一緒に喜び、記録はシェアカードにして共有できます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 読みもの：note の記事を公開したらリンクを入れて、コメントを外す
+<section class="band reading">
+  <div class="wrap">
+    <h2>読みもの</h2>
+    <a href="https://note.com/clever_lotus939/n/XXXX">記事タイトル</a>
+  </div>
+</section>
+-->
+
+<section class="final">
+  <div class="wrap">
+    <img src="img/corgi-punch.webp" alt="" width="150" height="150">
+    <h2>今日の相手は、<br>前回のあなたです。</h2>
+    <a class="cta" style="margin-bottom:0" href="https://apps.apple.com/jp/app/id6836368724">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>
+      App Store で無料ダウンロード
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="https://volduel-arena-pwa.vercel.app/terms.html">利用規約</a>
+      <a href="https://volduel-arena-pwa.vercel.app/privacy.html">プライバシーポリシー</a>
+      <a href="https://volduel-arena-pwa.vercel.app/support.html">サポート</a>
+    </nav>
+    <p>あげトレ PRO：月額 200円 / 買い切り 1,200円（任意）。本アプリは医療機器ではありません。</p>
+    <p>© 2026 satosato-mech</p>
+  </div>
+</footer>
+
+</body>
+</html>
