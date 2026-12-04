@@ -36,116 +36,189 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #f1f3ff;
-    --card: #ffffff;
-    --ink: #161a33;
-    --ink-soft: #5b6180;
+    --paper: #f6f4ee;
+    --ink: #14172e;
+    --ink-soft: #4d5372;
     --blue: #3d5afe;
-    --blue-deep: #2a3fd1;
+    --blue-deep: #2437c9;
     --red: #ff4466;
     --yellow: #ffd23f;
-    --navy: #161a33;
-    --line: #dde1f5;
+    --navy: #14172e;
+    --white: #ffffff;
+    --edge: 3px solid var(--ink);
+    --pop: 5px 5px 0 var(--ink);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
+    margin: 0; background: var(--paper); color: var(--ink);
     font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
-    font-weight: 400;
-    line-height: 1.8;
-    letter-spacing: 0.04em;
-    -webkit-font-smoothing: antialiased;
+    font-weight: 400; line-height: 1.85; letter-spacing: 0.03em; -webkit-font-smoothing: antialiased;
   }
   img { max-width: 100%; height: auto; display: block; }
   a { color: var(--blue-deep); }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-  section { padding: 72px 0; }
-  h1, h2, .display { font-family: "Noto Sans JP", sans-serif; font-weight: 900; line-height: 1.4; letter-spacing: 0.02em; }
-  h2 { font-size: clamp(26px, 5vw, 38px); margin: 0 0 20px; }
-  h3 { font-size: 19px; margin: 0 0 6px; font-weight: 700; }
+  a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  section { padding: 88px 0; position: relative; }
+  h1, h2 { font-weight: 900; line-height: 1.32; letter-spacing: 0.01em; }
+  h2 { font-size: clamp(28px, 5.2vw, 44px); margin: 0 0 18px; }
+  h3 { font-size: 19px; margin: 0 0 6px; font-weight: 900; }
   p { margin: 0 0 14px; }
-  .lead { font-size: 17px; color: var(--ink-soft); }
-  .tag { display: inline-block; background: var(--yellow); color: var(--navy); font-weight: 700; font-size: 14px; padding: 4px 14px; border-radius: 999px; margin-bottom: 16px; }
+  .lead { font-size: 17px; color: var(--ink-soft); max-width: 40em; }
+  .small { font-size: 13px; color: var(--ink-soft); }
+
+  /* 斜めの切れ目 */
+  .slant-top { clip-path: polygon(0 48px, 100% 0, 100% 100%, 0 100%); margin-top: -48px; padding-top: 128px; }
+
+  /* ボタン：ゲーム機のボタンのように押し込む */
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--yellow); color: var(--ink); text-decoration: none; font-weight: 900; font-size: 17px;
+    padding: 15px 26px; border: var(--edge); border-radius: 14px; box-shadow: var(--pop);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .cta:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+  .cta:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); }
+  .cta svg { width: 22px; height: 22px; fill: var(--ink); }
 
   /* hero */
-  .hero { background: var(--blue); color: #fff; padding: 28px 0 0; overflow: hidden; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
-  .brand img { width: 40px; height: 40px; border-radius: 10px; }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: end; margin-top: 40px; }
-  .hero h1 { font-size: clamp(38px, 7vw, 64px); margin: 0 0 18px; }
-  .hero .lead { color: #dfe4ff; font-size: 18px; }
-  .hero-shot { justify-self: center; width: min(320px, 80%); border-radius: 28px 28px 0 0; border: 8px solid var(--navy); border-bottom: 0; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
-  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--navy); color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; padding: 14px 26px; border-radius: 14px; margin: 10px 0 48px; }
-  .cta:hover { background: #000; }
-  .cta svg { width: 22px; height: 22px; fill: #fff; }
-  .note-small { font-size: 13px; color: var(--ink-soft); }
-  .hero .note-small { color: #c9d1ff; margin-top: -36px; margin-bottom: 48px; }
+  .hero { background: var(--blue); color: #fff; padding: 26px 0 0; overflow: hidden; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--ink); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; margin-top: 36px; }
+  .hero-copy { padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(42px, 7.4vw, 76px); margin: 0 0 22px; text-shadow: 4px 4px 0 var(--ink); }
+  .hero .lead { color: #e6e9ff; font-size: 18px; }
+  .hero .small { color: #cfd6ff; margin-top: 14px; }
+
+  /* HP ゲージ：ヒーローの見せ場 */
+  .hp-hud { background: var(--ink); border-radius: 12px; padding: 12px 14px 12px; margin: 0 0 24px; max-width: 460px; box-shadow: 5px 5px 0 rgba(20,23,46,.35); }
+  .hp-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 700; color: #ffb8c6; }
+  .hp-top b { color: #fff; font-size: 15px; }
+  .hp-bar { height: 18px; background: #343a61; border-radius: 4px; overflow: hidden; margin: 6px 0 8px; border: 2px solid #fff; }
+  .hp-bar i { display: block; height: 100%; width: 37.5%; background: var(--red); animation: drain 1.6s cubic-bezier(.3,.8,.3,1) .3s both; }
+  @keyframes drain { from { width: 100%; } to { width: 37.5%; } }
+  .hp-bottom { font-weight: 900; font-size: 18px; color: var(--yellow); }
+  .hp-bottom span { font-size: 30px; }
+
+  /* キャラが集まるステージ */
+  .stage { position: relative; width: min(500px, 100%); aspect-ratio: 1 / 1.08; justify-self: center; }
+  .stage::before {
+    content: ""; position: absolute; left: 50%; top: 46%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(rgba(255,210,63,.55) 0 7deg, transparent 7deg 18deg);
+    -webkit-mask: radial-gradient(circle, #000 18%, transparent 62%); mask: radial-gradient(circle, #000 18%, transparent 62%);
+  }
+  .stage .phone { position: absolute; left: 50%; bottom: 0; width: 56%; transform: translateX(-50%); border: 7px solid var(--ink); border-bottom: 0; border-radius: 30px 30px 0 0; z-index: 2; }
+  .stage .c { position: absolute; height: auto; filter: drop-shadow(3px 4px 0 rgba(20,23,46,.45)); }
+  .c-corgi   { left: -4%;  bottom: -2%; width: 34%; z-index: 4; }
+  .c-gorilla { right: -5%; bottom: -2%; width: 35%; z-index: 4; }
+  .c-dino    { left: 0%;   bottom: 38%; width: 28%; z-index: 1; transform: rotate(-8deg); }
+  .c-shaker  { right: 1%;  bottom: 41%; width: 25%; z-index: 1; transform: rotate(7deg); }
+  .bubble {
+    position: absolute; z-index: 5; background: #fff; color: var(--ink); border: var(--edge); border-radius: 14px;
+    font-weight: 900; font-size: 15px; line-height: 1.3; padding: 7px 12px; white-space: nowrap; box-shadow: 3px 3px 0 var(--ink);
+  }
+  .bubble::after { content: ""; position: absolute; width: 12px; height: 12px; background: #fff; border-right: var(--edge); border-bottom: var(--edge); bottom: -8px; left: 22px; transform: rotate(45deg); }
+  .b1 { left: 2%; bottom: 33%; }
+  .b2 { right: 0; bottom: 31%; }
+  .b2::after { left: auto; right: 22px; }
+  .b3 { left: 4%; top: 6%; background: var(--yellow); transform: rotate(-6deg); }
+  .b3::after { background: var(--yellow); }
+  .ko { position: absolute; right: 4%; top: 2%; z-index: 5; font-weight: 900; font-size: 40px; color: var(--red); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--ink); transform: rotate(8deg); letter-spacing: 0; }
 
   /* before / after */
   .dark { background: var(--navy); color: #fff; }
-  .dark .lead { color: #b9bfdc; }
-  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+  .dark .lead { color: #bcc2e0; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; }
   .ba figure { margin: 0; }
-  .ba img { border-radius: 18px; }
-  .ba figcaption { margin-top: 10px; font-size: 15px; color: #b9bfdc; }
+  .ba img { border-radius: 16px; }
+  .ba .after img { outline: 4px solid var(--yellow); outline-offset: 5px; }
+  .ba figcaption { margin-top: 14px; font-size: 15px; color: #bcc2e0; }
+  .ba .after figcaption { color: #fff; font-weight: 700; }
 
-  /* steps */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
-  .step { background: var(--card); border-radius: 18px; padding: 22px; border: 1px solid var(--line); }
-  .step .num { font-weight: 900; color: var(--red); font-size: 30px; line-height: 1; margin-bottom: 10px; }
+  /* 3ステップ：右へ進むほど前回の HP が減る */
+  .rounds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 36px; border: var(--edge); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: var(--pop); }
+  .round { padding: 22px 22px 24px; }
+  .round + .round { border-left: var(--edge); }
+  .round-no { font-weight: 900; font-size: 14px; color: var(--blue-deep); }
+  .round .mini-hp { height: 12px; border: 2px solid var(--ink); border-radius: 3px; margin: 8px 0 16px; background: #e8e9f2; overflow: hidden; }
+  .round .mini-hp i { display: block; height: 100%; background: var(--red); }
+  .round:last-child { background: var(--yellow); }
+  .round:last-child .mini-hp { background: #fff; }
 
   /* feature rows */
-  .row { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center; margin-top: 40px; }
+  .row { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
   .row.rev { grid-template-columns: 1.2fr 0.8fr; }
   .row.rev .shot { order: 2; }
-  .shot img { width: min(300px, 100%); margin: 0 auto; border-radius: 22px; border: 6px solid var(--navy); }
-  .band { background: #e4e8ff; }
-  .science { background: var(--card); border-left: 6px solid var(--yellow); border-radius: 12px; padding: 20px 22px; margin-top: 20px; }
+  .shot { position: relative; }
+  .shot img.screen { width: min(290px, 100%); margin: 0 auto; border-radius: 26px; border: 6px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+  .shot .peek { position: absolute; width: 34%; max-width: 130px; bottom: -14px; filter: drop-shadow(3px 4px 0 rgba(20,23,46,.35)); }
+  .why { background: #e3e7ff; }
+  .science { border-top: var(--edge); padding-top: 14px; margin-top: 22px; }
   .free { background: var(--yellow); }
+  .free h2 { font-size: clamp(32px, 6vw, 54px); }
+  .checks { list-style: none; padding: 0; margin: 18px 0; }
+  .checks li { padding: 10px 0 10px 34px; border-bottom: 2px solid rgba(20,23,46,.2); position: relative; font-weight: 700; }
+  .checks li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 16px; height: 9px; border-left: 4px solid var(--ink); border-bottom: 4px solid var(--ink); transform: rotate(-45deg); }
 
-  /* grid of small features */
-  .mini { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
-  .mini div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  /* ほかにも：カードにせず表に */
+  .more { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 48px; margin-top: 20px; }
+  .more div { border-top: var(--edge); padding: 18px 0 22px; }
+  .more p { color: var(--ink-soft); margin: 0; }
 
-  .hero-visual { position: relative; justify-self: center; width: min(440px, 100%); display: flex; justify-content: center; }
-  .hero-visual .hero-shot { width: min(300px, 70%); position: relative; z-index: 1; }
-  .hero-chara { position: absolute; bottom: 0; width: 120px; height: auto; filter: drop-shadow(0 10px 14px rgba(0,0,0,.3)); }
-  .hc-corgi { left: -6%; width: 132px; z-index: 2; }
-  .hc-dino { left: 0; bottom: 150px; width: 110px; z-index: 0; }
-  .hc-shaker { right: 0; bottom: 160px; width: 100px; z-index: 0; }
-  .hc-gorilla { right: -6%; width: 132px; z-index: 2; }
-  .hero-cast { margin: -30px 0 40px; display: flex; flex-wrap: wrap; column-gap: 6px; color: #dfe4ff; font-weight: 700; font-size: 14px; }
-  .charas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
-  .charas figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px 20px; text-align: center; position: relative; }
-  .charas img { width: 150px; margin: 0 auto 8px; }
-  .charas h3 { margin-bottom: 2px; }
-  .charas figcaption p { font-size: 14px; color: var(--ink-soft); margin: 0; }
-  .badge { position: absolute; top: 12px; right: 12px; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #e4e8ff; color: var(--blue-deep); }
-  .badge.pro { background: var(--navy); color: var(--yellow); }
+  /* キャラ選択画面 */
+  .select { background: var(--navy); color: #fff; overflow: hidden; }
+  .select .lead { color: #bcc2e0; }
+  .roster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
+  .roster figure { margin: 0; position: relative; }
+  .tile { position: relative; aspect-ratio: 1 / 1.15; border: 3px solid #fff; border-radius: 6px; overflow: hidden; transform: skewX(-6deg); }
+  .tile img { position: absolute; left: 50%; bottom: -4%; width: 104%; max-width: none; transform: translateX(-50%) skewX(6deg); }
+  .t-corgi { background: #ff9a3c; } .t-dino { background: #36b37e; } .t-shaker { background: #4aa3ff; } .t-gorilla { background: #8a5cf6; }
+  .roster figure.picked .tile { border-color: var(--yellow); box-shadow: 0 0 0 4px var(--yellow); }
+  .roster figcaption { padding: 12px 4px 0; }
+  .roster h3 { font-size: 22px; margin: 0; display: flex; align-items: center; gap: 8px; }
+  .roster p { font-size: 14px; color: #bcc2e0; margin: 2px 0 0; }
+  .badge { font-size: 12px; font-weight: 900; padding: 1px 8px; border-radius: 4px; border: 2px solid #fff; letter-spacing: 0; }
+  .badge.pro { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+  .moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; padding-top: 28px; border-top: 2px solid #343a61; }
+  .moves figure { margin: 0; display: flex; align-items: center; gap: 12px; }
+  .moves img { width: 84px; flex: none; }
+  .moves figcaption { font-size: 15px; color: #dfe3ff; }
+  .moves b { display: block; color: #fff; font-size: 16px; }
 
-  .reading a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-top: 12px; text-decoration: none; color: var(--ink); font-weight: 700; }
-  .reading a:hover { border-color: var(--blue); }
+  /* 読みもの */
+  .reading ol { list-style: none; padding: 0; margin: 20px 0 0; }
+  .reading li { border-top: var(--edge); }
+  .reading li:last-child { border-bottom: var(--edge); }
+  .reading a { display: flex; gap: 16px; align-items: baseline; padding: 18px 4px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 17px; }
+  .reading a:hover { background: #fff; }
+  .reading a span { flex: none; font-size: 13px; color: var(--ink-soft); font-weight: 700; }
 
-  .final { background: var(--red); color: #fff; text-align: center; }
-  .final img { width: 150px; margin: 0 auto 10px; }
+  .final { background: var(--red); color: #fff; text-align: center; overflow: hidden; }
+  .final h2 { font-size: clamp(32px, 6vw, 56px); text-shadow: 4px 4px 0 var(--ink); }
+  .lineup { display: flex; justify-content: center; align-items: flex-end; margin: 0 auto 18px; max-width: 640px; }
+  .lineup img { width: 25%; margin: 0 -2%; filter: drop-shadow(3px 4px 0 rgba(20,23,46,.4)); }
+  .lineup img:nth-child(2), .lineup img:nth-child(3) { width: 21%; }
 
   footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-soft); }
   footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
 
-  @media (max-width: 720px) {
-    section { padding: 56px 0; }
-    .hero-grid, .row, .row.rev, .ba, .steps, .mini { grid-template-columns: 1fr; }
+  @media (max-width: 760px) {
+    section { padding: 64px 0; }
+    .slant-top { clip-path: polygon(0 28px, 100% 0, 100% 100%, 0 100%); margin-top: -28px; padding-top: 88px; }
+    .hero-grid, .row, .row.rev, .ba, .rounds, .more { grid-template-columns: 1fr; }
+    .hero-copy { padding-bottom: 8px; }
+    .row { gap: 40px; }
     .row.rev .shot { order: 0; }
-    .hero-visual .hero-shot { width: 60%; }
-    .charas { grid-template-columns: repeat(2, 1fr); }
-    .charas img { width: 120px; }
-    .hero-chara { width: 92px; }
-    .hc-corgi, .hc-gorilla { width: 100px; }
-    .hc-dino { bottom: 110px; width: 84px; }
-    .hc-shaker { bottom: 118px; width: 78px; }
+    .round + .round { border-left: 0; border-top: var(--edge); }
+    .roster { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
+    .moves { grid-template-columns: 1fr; }
+    .bubble { font-size: 13px; padding: 5px 9px; }
+    .ko { font-size: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hp-bar i { animation: none; }
+    .cta { transition: none; }
   }
 </style>
 </head>
@@ -155,23 +228,30 @@
   <div class="wrap">
     <div class="brand"><img src="img/icon.png" alt="" width="40" height="40">あげトレ</div>
     <div class="hero-grid">
-      <div>
-        <span class="tag">筋肥大の基本「漸進性過負荷」</span>
+      <div class="hero-copy">
         <h1>倒す敵は、<br>前回の自分。</h1>
-        <p class="lead">筋トレ中、前回の自分のボリュームがずっと見える。<br>「K.O.まで あと◯回」で、今日やる量がひと目でわかる筋トレ記録アプリ。</p>
+        <div class="hp-hud" role="img" aria-label="前回のあなたの残りHP 1,260kg、K.O.まであと3回">
+          <div class="hp-top"><b>前回のあなた</b>残りHP 1,260 / 3,360kg</div>
+          <div class="hp-bar"><i></i></div>
+          <div class="hp-bottom">K.O.まで あと<span>3</span>回</div>
+        </div>
+        <p class="lead">筋トレ中、前回の自分のボリュームが種目の画面にずっと出ています。今日あと何回やれば前回を超えるかが、ひと目でわかる筋トレ記録アプリです。</p>
         <a class="cta" href="https://apps.apple.com/jp/app/id6836368724">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>
           App Store で無料ダウンロード
         </a>
-        <p class="note-small">iPhone 用・アカウント登録なし・記録もグラフも無料</p>
-        <p class="hero-cast"><span>相棒キャラは4体。</span><span>コギ丸・ガオフト・シェイ坊・ゴリ先輩</span></p>
+        <p class="small">iPhone 用。アカウント登録なし。記録もグラフも無料。<br><span style="display:inline-block">相棒キャラは4体</span><span style="display:inline-block">（コギ丸、ガオフト、シェイ坊、ゴリ先輩）</span></p>
       </div>
-      <div class="hero-visual">
-      <img class="hero-shot" src="img/battle.webp" alt="デッドリフトの記録画面。上に「前回のあなた 残りHP 720kg / 3,360kg この一撃で K.O.!」と表示されている" width="960" height="2077">
-      <img class="hero-chara hc-dino" src="img/chara-dino-win.webp" alt="ガオフト" width="384" height="384">
-      <img class="hero-chara hc-shaker" src="img/chara-shaker-win.webp" alt="シェイ坊" width="384" height="384">
-      <img class="hero-chara hc-corgi" src="img/chara-corgi-win.webp" alt="コギ丸" width="384" height="384">
-      <img class="hero-chara hc-gorilla" src="img/chara-gorilla-win.webp" alt="ゴリ先輩" width="384" height="384">
+      <div class="stage">
+        <img class="phone" src="img/battle.webp" alt="デッドリフトの記録画面。上に「前回のあなた 残りHP 720kg / 3,360kg この一撃で K.O.!」と表示されている" width="960" height="2077">
+        <img class="c c-dino" src="img/chara-dino-punch-hit.webp" alt="ガオフト" width="384" height="384">
+        <img class="c c-shaker" src="img/chara-shaker-win.webp" alt="シェイ坊" width="384" height="384">
+        <img class="c c-corgi" src="img/chara-corgi-punch-hit.webp" alt="コギ丸" width="384" height="384">
+        <img class="c c-gorilla" src="img/chara-gorilla-win.webp" alt="ゴリ先輩" width="384" height="384">
+        <span class="bubble b3">あと3回！</span>
+        <span class="ko" aria-hidden="true">K.O.!</span>
+        <span class="bubble b1">+1回</span>
+        <span class="bubble b2">前回超え！</span>
       </div>
     </div>
   </div>
@@ -186,7 +266,7 @@
         <img src="img/before.webp" alt="よくある記録アプリ：前回の合計は1,740kg。今日のセットを足しても、あと何回やればいいかわからない" width="1080" height="1770">
         <figcaption>よくある記録アプリ：グラフで前回を確認して、筋トレ中は自分で計算</figcaption>
       </figure>
-      <figure>
+      <figure class="after">
         <img src="img/after.webp" alt="あげトレ：前回のボリュームが画面の上にずっと表示され、K.O.まであと何回かがわかる" width="1080" height="1770">
         <figcaption>あげトレ：前回のボリュームが、種目の画面にずっと見える</figcaption>
       </figure>
@@ -198,45 +278,48 @@
   <div class="wrap">
     <h2>前回の自分とバトルするだけ</h2>
     <p class="lead">前回の同じ種目の合計ボリューム（重さ×回数）が、相手の HP になります。</p>
-    <div class="steps">
-      <div class="step"><div class="num">1</div><h3>種目を選ぶ</h3><p>前回のあなたが登場。残り HP と「K.O.まで あと◯回」が画面の上に出ます。</p></div>
-      <div class="step"><div class="num">2</div><h3>セットを記録</h3><p>重さと回数を入れて記録。そのセットの攻撃力ぶん、前回の HP が減ります。休憩タイマーも自動でスタート。</p></div>
-      <div class="step"><div class="num">3</div><h3>超えたら K.O.</h3><p>前回を上回れば K.O.、並べば防衛成功。連勝と最高連勝も数えます。</p></div>
+    <div class="rounds">
+      <div class="round"><div class="round-no">ラウンド1</div><div class="mini-hp"><i style="width:100%"></i></div><h3>種目を選ぶ</h3><p>前回のあなたが登場。残り HP と「K.O.まで あと◯回」が画面の上に出ます。</p></div>
+      <div class="round"><div class="round-no">ラウンド2</div><div class="mini-hp"><i style="width:45%"></i></div><h3>セットを記録</h3><p>重さと回数を入れて記録。そのセットの攻撃力ぶん、前回の HP が減ります。休憩タイマーも自動でスタート。</p></div>
+      <div class="round"><div class="round-no">ラウンド3</div><div class="mini-hp"><i style="width:0"></i></div><h3>超えたら K.O.</h3><p>前回を上回れば K.O.、並べば防衛成功。連勝と最高連勝も数えます。</p></div>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="why slant-top">
   <div class="wrap">
     <div class="row">
-      <div class="shot"><img src="img/trend.webp" alt="ベンチプレスの推移グラフ。直近8回のボリュームが棒グラフで並ぶ" width="960" height="2077"></div>
+      <div class="shot">
+        <img class="screen" src="img/trend.webp" alt="ベンチプレスの推移グラフ。直近8回のボリュームが棒グラフで並ぶ" width="960" height="2077">
+        <img class="peek" style="right:-4%" src="img/chara-dino-think.webp" alt="" width="384" height="384">
+      </div>
       <div>
-        <span class="tag">なぜボリュームなのか</span>
         <h2>勝とうとするだけで、<br>量が少しずつ伸びていく</h2>
-        <p>筋肉を大きくする王道は、トレーニングのボリューム（重さ×回数×セット）を少しずつ増やしていくこと。「漸進性過負荷（プログレッシブ・オーバーロード）」と呼ばれる考え方です。</p>
+        <p>筋肉を大きくする王道は、トレーニングのボリューム（重さ×回数×セット）を少しずつ増やしていくこと。「漸進性過負荷（プログレッシブ・オーバーロード）」と呼ばれる、筋肥大の基本の考え方です。</p>
         <p>でも、毎回「前回の合計はいくつで、今日はあと何回」と計算するのは面倒。だから続きません。</p>
         <p>あげトレは、その計算をバトルに置きかえました。前回の自分に勝とうとするだけで、自然とボリュームが前回を上回っていきます。</p>
-        <div class="science">
-          <p class="note-small" style="margin:0">トレーニング量が多いほど筋肥大が大きい傾向があることは、複数の研究をまとめた分析でも報告されています（Schoenfeld ら, 2017）。効果には個人差があります。体調に合わせて、無理のない範囲で行ってください。</p>
-        </div>
+        <p class="small science">トレーニング量が多いほど筋肥大が大きい傾向があることは、複数の研究をまとめた分析でも報告されています（Schoenfeld ら, 2017）。効果には個人差があります。体調に合わせて、無理のない範囲で行ってください。</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="free">
+<section class="free slant-top">
   <div class="wrap">
     <div class="row rev">
-      <div class="shot"><img src="img/home.webp" alt="ホーム画面。今週の総ボリューム 2,479kg、カバ約1.2頭分と表示されている" width="960" height="2077"></div>
+      <div class="shot">
+        <img class="screen" src="img/home.webp" alt="ホーム画面。今週の総ボリューム 2,479kg、カバ約1.2頭分と表示されている" width="960" height="2077">
+        <img class="peek" style="left:-6%" src="img/chara-shaker-near-miss.webp" alt="" width="384" height="384">
+      </div>
       <div>
         <h2>グラフも分析も、<br>ぜんぶ無料。</h2>
         <p>伸びの確認に、課金はいりません。</p>
-        <ul>
+        <ul class="checks">
           <li>種目ごとの推移（直近8回・3か月・1年・全期間）と最高記録</li>
           <li>ホームに今週の総ボリューム。「カバ約1.2頭分」のような重さのたとえ付き</li>
           <li>連勝・最高連勝、カレンダー、テンプレート</li>
         </ul>
-        <p class="note-small" style="color:var(--ink)">※有料版「あげトレ PRO」はキャラクターや見た目の追加です。記録やグラフの機能は無料版と同じです。</p>
+        <p class="small" style="color:var(--ink)">有料版「あげトレ PRO」はキャラクターや見た目の追加です。記録やグラフの機能は無料版と同じです。</p>
       </div>
     </div>
   </div>
@@ -245,7 +328,7 @@
 <section>
   <div class="wrap">
     <h2>ほかにも</h2>
-    <div class="mini">
+    <div class="more">
       <div><h3>今日のメニュー</h3><p>曜日ごとの予定やテンプレートから、やる種目を決めてすぐスタート。</p></div>
       <div><h3>休憩タイマーとウィジェット</h3><p>ロック画面とダイナミックアイランドに休憩の残り時間。ホーム画面には今日のメニュー・1週間の予定・連勝。</p></div>
       <div><h3>重量・自重・秒数・サーキット</h3><p>ジムでも家でも。プランクのような秒数の種目も記録できます。</p></div>
@@ -254,34 +337,46 @@
   </div>
 </section>
 
-<section class="band">
+<section class="select slant-top">
   <div class="wrap">
-    <h2>相棒キャラは4体</h2>
-    <p class="lead">好きなキャラを相棒に選べます。セットを記録するとパンチ、前回を超えると大よろこび、休憩中はひと休み。キャラが一緒に戦います。</p>
-    <div class="charas">
-      <figure><span class="badge">無料</span><img src="img/chara-corgi-wave.webp" alt="はちまきのコーギー、コギ丸" width="384" height="384"><figcaption><h3>コギ丸</h3><p>はちまきのコーギー。最初の相棒</p></figcaption></figure>
-      <figure><span class="badge">無料</span><img src="img/chara-dino-wave.webp" alt="緑の恐竜、ガオフト" width="384" height="384"><figcaption><h3>ガオフト</h3><p>グローブをつけた緑の恐竜</p></figcaption></figure>
-      <figure><span class="badge">無料</span><img src="img/chara-shaker-wave.webp" alt="プロテインシェイカーのシェイ坊" width="384" height="384"><figcaption><h3>シェイ坊</h3><p>プロテインシェイカーの相棒</p></figcaption></figure>
-      <figure><span class="badge pro">PRO</span><img src="img/chara-gorilla-wave.webp" alt="ゴリラのゴリ先輩" width="384" height="384"><figcaption><h3>ゴリ先輩</h3><p>有料版「あげトレ PRO」で使える先輩</p></figcaption></figure>
+    <h2>相棒を選ぼう。キャラは4体</h2>
+    <p class="lead">好きなキャラを相棒に選べます。キャラはいつでも変えられます。</p>
+    <div class="roster">
+      <figure class="picked"><div class="tile t-corgi"><img src="img/chara-corgi-wave.webp" alt="はちまきのコーギー、コギ丸" width="384" height="384"></div><figcaption><h3>コギ丸 <span class="badge">無料</span></h3><p>はちまきのコーギー。最初の相棒</p></figcaption></figure>
+      <figure><div class="tile t-dino"><img src="img/chara-dino-wave.webp" alt="緑の恐竜、ガオフト" width="384" height="384"></div><figcaption><h3>ガオフト <span class="badge">無料</span></h3><p>グローブをつけた緑の恐竜</p></figcaption></figure>
+      <figure><div class="tile t-shaker"><img src="img/chara-shaker-wave.webp" alt="プロテインシェイカーのシェイ坊" width="384" height="384"></div><figcaption><h3>シェイ坊 <span class="badge">無料</span></h3><p>プロテインシェイカーの相棒</p></figcaption></figure>
+      <figure><div class="tile t-gorilla"><img src="img/chara-gorilla-wave.webp" alt="ゴリラのゴリ先輩" width="384" height="384"></div><figcaption><h3>ゴリ先輩 <span class="badge pro">PRO</span></h3><p>有料版「あげトレ PRO」で使える先輩</p></figcaption></figure>
     </div>
-    <p class="note-small" style="margin-top:16px">記録はシェアカードにして共有できます。あげトレ PRO では、自分の写真をアバターにしたり、セリフを自分で書いたりもできます。</p>
+    <div class="moves">
+      <figure><img src="img/chara-corgi-punch-hit.webp" alt="" width="384" height="384"><figcaption><b>セットを記録</b>相棒がパンチ</figcaption></figure>
+      <figure><img src="img/chara-dino-win.webp" alt="" width="384" height="384"><figcaption><b>前回を超えた</b>大よろこび</figcaption></figure>
+      <figure><img src="img/chara-gorilla-rest-doze.webp" alt="" width="384" height="384"><figcaption><b>休憩中</b>ひと休み</figcaption></figure>
+    </div>
+    <p class="small" style="color:#bcc2e0;margin-top:28px">記録はシェアカードにして共有できます。あげトレ PRO では、自分の写真をアバターにしたり、セリフを自分で書いたりもできます。</p>
   </div>
 </section>
 
 <section class="reading">
   <div class="wrap">
     <h2>読みもの</h2>
-    <a href="https://note.com/clever_lotus939/n/n82b1052c9b43">筋トレが伸びないのは、前回の数字を覚えていないからかもしれない</a>
-    <a href="https://note.com/clever_lotus939/n/ne6d8750750d0">「前回より1回多く」でいい。筋トレのボリュームを伸ばす5つの方法</a>
-    <a href="https://note.com/clever_lotus939/n/n8d3ce4b7a420">筋トレ記録アプリを作ったら、いちばん大事なのは「グラフ」ではなく「筋トレ中の画面」だった話</a>
+    <ol>
+      <li><a href="https://note.com/clever_lotus939/n/n82b1052c9b43"><span>note</span>筋トレが伸びないのは、前回の数字を覚えていないからかもしれない</a></li>
+      <li><a href="https://note.com/clever_lotus939/n/ne6d8750750d0"><span>note</span>「前回より1回多く」でいい。筋トレのボリュームを伸ばす5つの方法</a></li>
+      <li><a href="https://note.com/clever_lotus939/n/n8d3ce4b7a420"><span>note</span>筋トレ記録アプリを作ったら、いちばん大事なのは「グラフ」ではなく「筋トレ中の画面」だった話</a></li>
+    </ol>
   </div>
 </section>
 
-<section class="final">
+<section class="final slant-top">
   <div class="wrap">
-    <img src="img/corgi-punch.webp" alt="" width="150" height="150">
+    <div class="lineup">
+      <img src="img/chara-corgi-win.webp" alt="" width="384" height="384">
+      <img src="img/chara-dino-punch-hit.webp" alt="" width="384" height="384">
+      <img src="img/chara-shaker-win.webp" alt="" width="384" height="384">
+      <img src="img/chara-gorilla-punch-hit.webp" alt="" width="384" height="384">
+    </div>
     <h2>今日の相手は、<br>前回のあなたです。</h2>
-    <a class="cta" style="margin-bottom:0" href="https://apps.apple.com/jp/app/id6836368724">
+    <a class="cta" href="https://apps.apple.com/jp/app/id6836368724">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>
       App Store で無料ダウンロード
     </a>
